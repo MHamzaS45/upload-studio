@@ -15,7 +15,8 @@
 [![Node.js](https://img.shields.io/badge/Node.js-%E2%89%A518-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-<img width="1891" height="875" alt="image" src="https://github.com/user-attachments/assets/838ea979-650a-4716-b713-593d1de59bc3" />
+<img width="1904" height="922" alt="image" src="https://github.com/user-attachments/assets/b54dc08f-fef1-4dad-a1d4-4772793d94fd" />
+
 
 
 [Features](#features) &nbsp;|&nbsp; [The Tech Stack](#the-tech-stack) &nbsp;|&nbsp; [Getting Started](#getting-started) &nbsp; |&nbsp; [Planned Features](#planned-features) &nbsp;|&nbsp; [License](#license)
