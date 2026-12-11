@@ -7,7 +7,7 @@ export async function loadPublicList(slug: string) {
     .select(`
       id, title, public_slug,
       tiers(id, name, color, sort_order),
-      tier_items(id, tier_id, asset_id, name, sort_order, crop_x, crop_y, zoom)
+      tier_items(id, tier_id, name, image_url, sort_order, crop_x, crop_y, zoom)
     `)
     .eq('public_slug', slug)
     .eq('is_public', true)

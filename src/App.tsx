@@ -57,7 +57,7 @@ export default function App() {
   const groups = useMemo<ItemsByTier>(() => ({ ...byTier, unranked }), [byTier, unranked])
   const handleDragEnd = (event: Parameters<typeof move>[1]) => replaceGroups(move(groups, event) as ItemsByTier)
   const snapshot = () => { const state = useTierListStore.getState(); return { tiersById: state.tiersById, tierOrder: state.tierOrder, itemsById: state.itemsById, itemIdsByTier: state.itemIdsByTier, unrankedItemIds: state.unrankedItemIds } }
-  const share = async () => { try { const url = await createPublicList(listId, snapshot()); await navigator.clipboard.writeText(url); setShareMessage('Share link copied'); window.history.replaceState({}, '', `/lists/${listId}`); setIsShared(true) } catch { setShareMessage('Sharing is unavailable until the Supabase tables are configured.') } }
+  const share = async () => { try { const url = await createPublicList(listId, snapshot()); await navigator.clipboard.writeText(url); setShareMessage('Share link copied'); window.history.replaceState({}, '', `/lists/${listId}`); setIsShared(true) } catch (error) { setShareMessage(error instanceof Error ? error.message : 'Sharing failed. Try again.') } }
   const newList = () => { window.history.pushState({}, '', '/'); setListId(crypto.randomUUID()); setIsShared(false); setShareMessage(''); resetBoard() }
   const exportPng = async () => { try { const state = useTierListStore.getState(); await exportTierList(state.tierOrder.map((id) => ({ ...state.tiersById[id], itemIds: state.itemIdsByTier[id] ?? [] })), state.itemsById); setShareMessage('PNG export downloaded') } catch { setShareMessage('PNG export could not be created') } }
 

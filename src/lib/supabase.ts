@@ -1,12 +1,18 @@
 import { createClient } from '@supabase/supabase-js'
 
 const url = import.meta.env.VITE_SUPABASE_URL
-const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY
+const publishableKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY
 
-export const supabase = createClient(url || 'https://placeholder.invalid', key || 'preview-placeholder-key')
+export const isSupabaseConfigured = Boolean(url && publishableKey)
+
+// The placeholder keeps module initialization safe; every network path is gated by isSupabaseConfigured.
+export const supabase = createClient(url || 'https://placeholder.invalid', publishableKey || 'unconfigured')
 
 export async function ensureAnonymousUser() {
-  if (!supabase) throw new Error('Supabase is not configured for this preview.')
+  if (!isSupabaseConfigured) {
+    throw new Error('Supabase is not configured: VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY are missing.')
+  }
+
   const { data: sessionData } = await supabase.auth.getSession()
   if (sessionData.session?.user) return sessionData.session.user
 
@@ -14,4 +20,4 @@ export async function ensureAnonymousUser() {
   if (error) throw error
   if (!data.user) throw new Error('Anonymous sign-in did not return a user.')
   return data.user
-} 
+}

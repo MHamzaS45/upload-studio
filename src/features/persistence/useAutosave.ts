@@ -11,6 +11,7 @@
 
 import { useEffect } from 'react'
 import { useTierListStore, type TierListStore } from '../tier-list/useTierListStore'
+import { isSupabaseConfigured } from '../../lib/supabase'
 import { saveTierList } from './saveTierList'
 
 export function useAutosave(listId: string | null) {
@@ -27,6 +28,7 @@ export function useAutosave(listId: string | null) {
         unrankedItemIds: state.unrankedItemIds,
       }
       localStorage.setItem(`tierstudio:${listId}`, JSON.stringify(snapshot))
+      if (!isSupabaseConfigured) return
       
        window.clearTimeout(timer)
        timer = window.setTimeout(() => {
